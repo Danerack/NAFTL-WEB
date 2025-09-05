@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devlogs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="https://danerack.github.io/NAFTL-ImTired/" target="_blank" rel="noopener noreferrer">Game</a></li>
+                <li><a href="story.html">Story</a></li>
+                <li><a href="devlogs.html" class="active">Devlogs</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Developer Logs</h1>
+        <p>Follow the journey of our game's development here.</p>
+
+        <div class="news-container">
+            <!-- Devlog posts generated from the admin tool will be pasted here -->
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.news-container');
+            if (!container) return;
+
+            // Get all article elements and convert NodeList to Array
+            const articles = Array.from(container.querySelectorAll('article.news-item'));
+
+            // Sort articles by the datetime attribute in descending order (newest first)
+            articles.sort((a, b) => {
+                const dateA = new Date(a.querySelector('time').getAttribute('datetime'));
+                const dateB = new Date(b.querySelector('time').getAttribute('datetime'));
+                return dateB - dateA;
+            });
+
+            // Append sorted articles back into the container. This automatically re-orders them.
+            articles.forEach(article => container.appendChild(article));
+        });
+    </script>
+</body>
+</html>

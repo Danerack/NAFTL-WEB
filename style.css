@@ -1,0 +1,386 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --primary-color: #48cae4;
+    --primary-hover: #90e0ef;
+    --primary-gradient: linear-gradient(45deg, #48cae4, #0077b6);
+    --primary-glow: 0 0 20px rgba(72, 202, 228, 0.6);
+    --dark-bg: #0d1117;
+    --light-bg: #161b22;
+    --card-bg: #1e242c;
+    --text-color: #c9d1d9;
+    --text-light: #f8f9fa;
+    --border-color: rgba(72, 202, 228, 0.2);
+    --header-height: 60px;
+    --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Basic Body Styles */
+body {
+    font-family: var(--font-family);    
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding-top: var(--header-height); /* Prevent content from hiding behind sticky header */
+}
+
+/* Header and Navigation Bar */
+header {
+    background-color: rgba(13, 17, 23, 0.8); /* Dark with transparency */
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    position: fixed; /* Changed from default to fixed */
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    display: block;
+    padding: 1rem 1.5rem;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    transition: color 0.3s ease, transform 0.2s ease;
+    position: relative;
+}
+
+/* Style for the active page link */
+nav ul li a.active {
+    color: var(--primary-color);    
+}
+
+/* Hover effect for links */
+nav ul li a:hover {
+    color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: 0.8rem;
+    left: 0;
+    background-color: var(--primary-hover);
+    transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
+}
+
+nav ul li a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+h2 {
+    font-size: 2.5rem;
+    background: linear-gradient(90deg, var(--primary-hover), var(--text-light), var(--primary-hover));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-animation 5s ease infinite;
+}
+
+
+/* Main content area */
+main {
+    padding: 0; /* Remove default padding as sections now handle it */
+    text-align: center;
+}
+
+main h1 {
+    color: var(--text-color);
+}
+
+/* Responsive styles for smaller screens */
+@media (max-width: 600px) {
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav ul li a {
+        text-align: center;
+    }
+}
+
+/* Hero Section Styles */
+.hero {
+    background-image: linear-gradient(rgba(13, 17, 23, 0.7), rgba(13, 17, 23, 0.9)), url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1920');
+    background-size: cover;
+    background-position: center;
+    color: var(--text-light);
+    transition: background-position 0.1s ease-out;
+    padding: 8rem 2rem;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem); /* Responsive font size */
+    margin-bottom: 1rem;
+    color: var(--text-light); /* Overrides the default h1 color */
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-button {
+    background: var(--primary-gradient);
+    color: var(--text-light);
+    padding: 0.8rem 2.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.4s ease;
+    background-size: 200% auto;
+    display: inline-block;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.cta-button:hover {
+    background-position: right center; /* Change the gradient direction */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), var(--primary-glow);
+}
+
+/* Features Section Styles */
+.features-section {
+    padding: 6rem 2rem 4rem;
+}
+
+.features-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    perspective: 1500px;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+}
+
+.feature {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 2rem;
+    max-width: 320px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+.feature:hover {
+    /* transform is now handled by JS */
+    box-shadow: 0 12px 35px rgba(0,0,0,0.4), 0 0 20px var(--primary-color);
+}
+
+.feature h3 {
+    margin-top: 0;
+    color: var(--text-color);
+}
+
+/* News Section Styles */
+.news-section {
+    background-color: var(--light-bg);
+    padding: 4rem 2rem;
+}
+
+.news-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 800px;
+    margin: 3rem auto 0;
+}
+
+.news-item {
+    background-color: var(--card-bg);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: left;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.2);
+    transition: box-shadow 0.3s ease;
+}
+
+.news-item .devlog-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 1.5rem;
+}
+
+.news-meta {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+}
+
+.read-more {
+    font-weight: bold;
+    color: var(--primary-hover);
+    text-decoration: none;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* Community Section Styles */
+.community-section {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    padding: 4rem 2rem;
+}
+
+.community-section h2 {
+    color: var(--text-light);
+}
+
+.community-section h2 {
+    color: var(--text-light);
+}
+
+.social-links {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    color: var(--text-light);
+    background-color: rgba(72, 202, 228, 0.1);
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.5rem;
+    transition: background-color 0.3s ease, transform 0.2s ease, color 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+/* Scroll Animation */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Devlog Creator Page Styles */
+.creator-form {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    text-align: left;
+}
+
+.creator-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.creator-form input,
+.creator-form textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1.5rem;
+    background-color: var(--dark-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: 1rem;
+}
+
+.creator-form button, #copy-button {
+    /* Re-use cta-button styles */
+    background: var(--primary-gradient);
+    color: var(--text-light);
+    padding: 0.8rem 2.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.4s ease;
+    background-size: 200% auto;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
+
+.creator-form button:hover, #copy-button:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), var(--primary-glow);
+}
+
+#output-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    text-align: left;
+}
+
+#output-container pre {
+    background-color: var(--dark-bg);
+    padding: 1rem;
+    border-radius: 5px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}

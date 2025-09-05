@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="https://danerack.github.io/NAFTL-ImTired/" target="_blank" rel="noopener noreferrer">Game</a></li>
+                <li><a href="story.html">Story</a></li><li><a href="devlogs.html">Devlogs</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>NAFTL</h1>
+                <p>And The Fading Light</p>
+                <a href="https://danerack.github.io/NAFTL-ImTired/" target="_blank" rel="noopener noreferrer" class="cta-button">Play Now</a>
+            </div>
+        </section>
+
+        <section class="features-section animate-on-scroll">
+            <h2>Key Features</h2>
+            <div class="features-container">
+                <div class="feature">
+                    <h3>Expansive Universe</h3>
+                    <p>Explore countless galaxies and unique planets.</p>
+                </div>
+                <div class="feature">
+                    <h3>Deep Story</h3>
+                    <p>Unravel the mysteries of an ancient civilization.</p>
+                </div>
+                <div class="feature">
+                    <h3>Strategic Gameplay</h3>
+                    <p>Master your skills and outsmart your opponents.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="news-section animate-on-scroll">
+            <h2>Latest News</h2>
+            <div class="news-container">
+                <article class="news-item">
+                    <h3>Patch 1.2.0 is Live!</h3>
+                    <p class="news-meta">Posted on <time datetime="2023-10-27">October 27, 2023</time></p>
+                    <p>The latest patch brings new balance changes, bug fixes, and a brand new seasonal event. Check out the full patch notes!</p>
+                    <a href="#" class="read-more">Read More</a>
+                </article>
+                <article class="news-item">
+                    <h3>Developer Diary: The Art of World-Building</h3>
+                    <p class="news-meta">Posted on <time datetime="2023-10-20">October 20, 2023</time></p>
+                    <p>Go behind the scenes with our art team as they discuss the inspiration and process for creating the game's vibrant worlds.</p>
+                    <a href="#" class="read-more">Read More</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="community-section animate-on-scroll">
+            <h2>Join Our Community</h2>
+            <p>Connect with fellow adventurers and stay up-to-date on Discord, Twitter, and Reddit.</p>
+            <div class="social-links">
+                <a href="#" class="social-icon" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon" aria-label="Reddit"><i class="fab fa-reddit-alien"></i></a>
+            </div>
+        </section>
+    </main>
+    <script>
+        // Scroll Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const elementsToAnimate = document.querySelectorAll('.animate-on-scroll');
+        elementsToAnimate.forEach((el) => observer.observe(el));
+
+        // --- New Effects ---
+
+        // Hero Parallax Effect
+        const hero = document.querySelector('.hero');
+        document.addEventListener('mousemove', (e) => {
+            const { clientX, clientY } = e;
+            const x = (window.innerWidth / 2 - clientX) / 35;
+            const y = (window.innerHeight / 2 - clientY) / 35;
+            // We adjust the background position, which is already centered
+            hero.style.backgroundPosition = `calc(50% + ${x}px) calc(50% + ${y}px)`;
+        });
+
+        // 3D Tilt Effect for Feature Cards
+        const features = document.querySelectorAll('.feature');
+        features.forEach(feature => {
+            feature.addEventListener('mousemove', (e) => {
+                const { left, top, width, height } = feature.getBoundingClientRect();
+                const x = (e.clientX - left - width / 2) / 15;
+                const y = (e.clientY - top - height / 2) / 15;
+                feature.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${-y}deg) scale3d(1.05, 1.05, 1.05)`;
+            });
+            feature.addEventListener('mouseleave', () => {
+                feature.style.transform = 'perspective(1000px) rotateY(0) rotateX(0) scale3d(1, 1, 1)';
+            });
+        });
+    </script>
+</body>
+</html>

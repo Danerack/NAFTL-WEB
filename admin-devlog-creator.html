@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin: Devlog Creator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <!-- This nav is just for visual consistency, it's not the main site nav -->
+            <ul>
+                <li><a href="index.html">Back to Site</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="animate-on-scroll visible">
+            <h1>Devlog Post Creator</h1>
+            <form id="devlog-form" class="creator-form">
+                <div>
+                    <label for="title">Post Title:</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+                <div>
+                    <label for="date">Post Date:</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div>
+                    <label for="imageFile">Upload Image (Optional):</label>
+                    <input type="file" id="imageFile" name="imageFile" accept="image/*">
+                </div>
+                <div>
+                    <label for="content">Content (use &lt;p&gt; tags for paragraphs):</label>
+                    <textarea id="content" name="content" rows="10" required></textarea>
+                </div>
+                <button type="submit">Generate HTML</button>
+            </form>
+        </section>
+
+        <section id="output-container" class="animate-on-scroll" style="display: none;">
+            <h2>Generated HTML (Copy and paste this into devlogs.html)</h2>
+            <pre><code id="output-code"></code></pre>
+            <button id="copy-button">Copy to Clipboard</button>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById('devlog-form');
+        const outputContainer = document.getElementById('output-container');
+        const outputCode = document.getElementById('output-code');
+        const copyButton = document.getElementById('copy-button');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const title = document.getElementById('title').value;
+            const rawDate = document.getElementById('date').value;
+            const content = document.getElementById('content').value;
+            const imageFile = document.getElementById('imageFile').files[0];
+
+            const generateAndDisplayHtml = (imageDataUrl) => {
+                const dateObj = new Date(rawDate + 'T00:00:00');
+                const formattedDate = dateObj.toLocaleDateString('en-US', {
+                    year: 'numeric', month: 'long', day: 'numeric'
+                });
+
+                const imageTag = imageDataUrl ? `\n    <img src="${imageDataUrl}" alt="${title} image" class="devlog-image">` : '';
+
+                const htmlOutput = `
+<article class="news-item">${imageTag}
+    <h3>${title}</h3>
+    <p class="news-meta">Posted on <time datetime="${rawDate}">${formattedDate}</time></p>
+    ${content}
+</article>`.trim();
+
+                outputCode.textContent = htmlOutput;
+                outputContainer.style.display = 'block';
+            };
+
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = (event) => generateAndDisplayHtml(event.target.result);
+                reader.readAsDataURL(imageFile);
+            } else {
+                generateAndDisplayHtml(null); // No image was selected
+            }
+        });
+
+        copyButton.addEventListener('click', () => {
+            navigator.clipboard.writeText(outputCode.textContent);
+            copyButton.textContent = 'Copied!';
+            setTimeout(() => { copyButton.textContent = 'Copy to Clipboard'; }, 2000);
+        });
+    </script>
+</body>
+</html>

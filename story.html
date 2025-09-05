@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+      /* This page has its own unique styles */
+      /* ===== Base Styling ===== */
+      body {
+        background: #0f172a;
+        color: #f1f5f9;
+        font-family: "Georgia", serif;
+        line-height: 1.7;
+        margin: 0;
+        padding-top: 60px; /* Adjusted for sticky nav bar */
+      }
+
+      footer {
+        text-align: center;
+        padding: 1.5rem;
+        margin-top: 2rem;
+        background: #1e293b;
+        font-size: 0.85rem;
+        color: #94a3b8;
+      }
+
+      /* Overriding main site styles for this page */
+      main {
+        padding: 0;
+      }
+      h2 {
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+        color: #38bdf8;
+      }
+
+      /* ===== Story Sections ===== */
+      .story {
+        max-width: 850px;
+        margin: auto;
+        padding: 2rem;
+      }
+
+      .part {
+        margin: 3rem 0;
+        padding: 1.5rem;
+        background: rgba(30, 41, 59, 0.7);
+        border-radius: 12px;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+      }
+
+      .scene {
+        font-style: italic;
+        color: #94a3b8;
+        margin: 0.5rem 0;
+      }
+
+      .narration {
+        margin: 1rem 0;
+        font-style: italic;
+        color: #e2e8f0;
+      }
+
+      .textbox {
+        margin: 1rem 0;
+        padding: 0.8rem 1rem;
+        border-left: 4px solid #38bdf8;
+        background: #1e293b;
+        border-radius: 6px;
+      }
+
+      .textbox strong {
+        color: #fbbf24;
+      }
+
+      /* ===== Video Styling ===== */
+      .video-container {
+        max-width: 900px;
+        margin: 2rem auto;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      }
+      video {
+        width: 100%;
+        display: block;
+      }
+
+      /* ===== Choices & Endings ===== */
+      .choices {
+        text-align: center;
+        margin: 2rem 0;
+      }
+      .choices button {
+        background: #1e293b;
+        color: #f8fafc;
+        border: 2px solid #38bdf8;
+        border-radius: 8px;
+        padding: 0.8rem 1.5rem;
+        margin: 0.5rem;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .choices button:hover {
+        background: #38bdf8;
+        color: #0f172a;
+      }
+
+      .ending {
+        display: none;
+        margin-top: 2rem;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 0 16px rgba(0, 0, 0, 0.5);
+      }
+      .ending h2 {
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+
+      .good-ending {
+        background: linear-gradient(180deg, #1e293b, #0f172a);
+        border-left: 6px solid lawngreen;
+      }
+      .bad-ending {
+        background: linear-gradient(180deg, #1e1e2e, #0f0f14);
+        border-left: 6px solid crimson;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Main Site Navigation -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="https://danerack.github.io/NAFTL-ImTired/" target="_blank" rel="noopener noreferrer">Game</a></li>
+                <li><a href="story.html" class="active">Story</a></li>
+                <li><a href="devlogs.html">Devlogs</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== Intro Video ===== -->
+    <div class="video-container">
+      <video controls autoplay muted loop>
+        <source src="Startvidnaftl.mp4S" type="video/mp4" />
+        <source src="media/Startvidnaftl.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <!-- ===== Story Content ===== -->
+    <div class="story">
+      <!-- Example Part -->
+      <div class="part">
+        <h2>🍃 Part 1: A Quiet Morning</h2>
+        <p class="scene">[Scene: Nilo’s House – Morning Light]</p>
+        <p class="narration">
+          The sea hums gently. Light dances through the coral window. It's
+          peaceful.
+        </p>
+        <div class="textbox">
+          <strong>Nilo:</strong><br />"...Mmnh."<br />"Is it morning
+          already...?"
+        </div>
+        <p class="narration">
+          A faint glow pulses from the shell beside his bed. It’s a message from
+          Elder Telo.
+        </p>
+        <div class="textbox">
+          <strong>Elder Telo (Shell Message):</strong><br />"Don’t keep us
+          waiting, Mayor Nilo. It’s your big day!"
+        </div>
+        <div class="textbox">
+          <strong>Nilo:</strong><br />"...Mayor."<br />"That still sounds
+          strange."
+        </div>
+        <p class="narration">Nilo gathers his things and steps outside.</p>
+      </div>
+
+      <!-- Part 2 -->
+      <div class="part">
+        <h2>🫧 Part 2: The Village</h2>
+
+        <p class="scene">[Scene: Neotl Village – Morning Light]</p>
+
+        <p class="narration">
+          The plaza of Neotl is glowing. Villagers drift between coral stalls
+          and seashell homes, stringing lights made of kelp.
+        </p>
+
+        <div class="textbox">
+          <strong>Mira:</strong><br />"Nilo! There you are!"<br />"Don’t tell me
+          you overslept on your own ceremony day!"
+        </div>
+
+        <div class="textbox">
+          <strong>Nilo:</strong><br />"…Maybe just a little."
+        </div>
+
+        <div class="textbox">
+          <strong>Finn:</strong><br />"Blame him all you want, Mira—you’re the
+          one who tied all the lanterns upside down."
+        </div>
+
+        <div class="textbox">
+          <strong>Mira:</strong><br />"Oops! Then we’ll say I invented a new
+          tradition!"
+        </div>
+
+        <p class="narration">
+          The laughter drifts like bubbles. It’s warm here. Familiar. Safe. But
+          something tugs at Nilo’s thoughts.
+        </p>
+
+        <div class="textbox">
+          <strong>Nilo (thinking):</strong><br />"I haven’t seen Xena all
+          morning..."<br />"She promised she’d be here."
+        </div>
+
+        <p class="scene">[Scene: Village Path – Near the Kelp Line]</p>
+
+        <p class="narration">
+          A figure stands just beyond the coral edge. Half-hidden in shadows.
+          It’s her.
+        </p>
+
+        <div class="textbox"><strong>Nilo:</strong><br />"…Xena?"</div>
+
+        <div class="textbox"><strong>Xena:</strong><br />"..."</div>
+
+        <div class="textbox">
+          <strong>Nilo:</strong><br />"The ceremony’s starting soon. Everyone’s
+          asking where you are."
+        </div>
+
+        <div class="textbox"><strong>Xena:</strong><br />"I’ll be there."</div>
+
+        <p class="narration">
+          She doesn’t look at him. She turns, walking back into the forest of
+          kelp. The ocean feels… quieter.
+        </p>
+      </div>
+
+      <!-- Part 3 (Ceremony + Corruption) -->
+      <div class="part">
+        <h2>🎇 Part 3: The Ceremony Begins</h2>
+
+        <p class="scene">[Scene: Neotl Village – Sunset]</p>
+        <p class="narration">
+          The village glows golden. Lanterns sway. Laughter rises like bubbles
+          through water.
+        </p>
+
+        <div class="textbox">
+          <strong>Elder Telo:</strong><br />"Today, we celebrate not only a
+          leader…"<br />"But a heart that listens. A soul that stays kind, even
+          in the deep."
+        </div>
+
+        <div class="textbox">
+          <strong>Nilo:</strong><br />"I… I’ll do my best. For everyone."
+        </div>
+
+        <div class="textbox">
+          <strong>Mira:</strong><br />"You already do, silly! Just don’t faint
+          in front of the crowd."
+        </div>
+
+        <div class="textbox">
+          <strong>Finn:</strong><br />"Or trip! Remember last festival?"
+        </div>
+
+        <p class="narration">
+          The crowd chuckles. Shells shimmer in the current. The coral bells
+          ring. Then—She arrives.
+        </p>
+
+        <p class="scene">[Scene: Village Entrance – Far Back]</p>
+
+        <p class="narration">
+          Xena steps into the square. No words. No smile. Just silence.
+        </p>
+
+        <div class="textbox"><strong>Nilo (softly):</strong><br />"…Xena."</div>
+
+        <div class="textbox">
+          <strong>Elder Telo:</strong><br />"You’ve come. Good."<br />"Let us
+          all stand together, as Neotl always has."
+        </div>
+
+        <p class="narration">
+          She does not step forward. She does not clap. Just watches.
+        </p>
+      </div>
+
+      <!-- Corruption Sequence -->
+      <div class="part">
+        <h2>🌑 Part 4: The Ruins Awaken</h2>
+
+        <p class="scene">[Scene: Nilo’s House – Night]</p>
+
+        <p class="narration">
+          The lights are out. The water is still. Then—A scream, distant and
+          broken.
+        </p>
+
+        <div class="textbox">
+          <strong>Nilo:</strong><br />"…Probably just… just another lantern
+          popping. Nothing serious."
+        </div>
+
+        <p class="narration">
+          He steps outside. The sky is bleeding black. The village is… wrong.
+        </p>
+
+        <p class="scene">[Scene: Village Square – Shadowfire Everywhere]</p>
+
+        <div class="textbox">
+          <strong>Nilo:</strong><br />"No, no—this isn’t real."<br />"It's the
+          decorations… they caught… I can fix this."
+        </div>
+
+        <p class="narration">
+          Mira stumbles past, eyes empty. Her voice echoes like a glitch.
+        </p>
+
+        <div class="textbox">
+          <strong>Mira (flickering):</strong><br />"Nilo… you’ll… fix it…
+          right?"
+        </div>
+
+        <div class="textbox">
+          <strong>Nilo:</strong><br />"Of course I will. I always do."
+        </div>
+
+        <div class="textbox">
+          <strong>Finn (warped):</strong><br />"You’re the mayor. That means you
+          save us."
+        </div>
+
+        <p class="narration">Then he collapses into black mist.</p>
+
+        <div class="textbox"><strong>Nilo:</strong><br />"No—wait—don’t—"</div>
+
+        <p class="scene">[Scene: Center of Ruins]</p>
+
+        <p class="narration">
+          She’s there. Floating. Eyes like the Abyss. Shadow crawling over her
+          skin like vines.
+        </p>
+
+        <div class="textbox">
+          <strong>Nilo:</strong><br />"Xena… it’s okay. Whatever this is, I can
+          stop it. You’re just—scared. I get it."
+        </div>
+
+        <div class="textbox">
+          <strong>Xena:</strong><br />"You think this is fear?"<br />"You still
+          don’t see it, do you?"
+        </div>
+
+        <div class="textbox">
+          <strong>Nilo:</strong><br />"You don’t have to do this! You’re not
+          alone anymore!"
+        </div>
+
+        <div class="textbox">
+          <strong>Xena:</strong><br />"You left me long before the village
+          did."<br />"But the Abyss listened."
+        </div>
+
+        <div class="textbox">
+          <strong>Nilo:</strong><br />"I can save you… I can save all of you…"
+        </div>
+
+        <div class="textbox">
+          <strong>Xena (whispering):</strong><br />"…Help me."
+        </div>
+
+        <p class="narration">The tendrils rise. She’s gone.</p>
+
+        <div class="textbox">
+          <strong>Nilo (trembling):</strong><br />"They're not gone."<br />"She’s
+          not gone."<br />"I can fix this."
+        </div>
+      </div>
+
+      <!-- Final Choice -->
+      <div class="part">
+        <h2>⚔️ Final Chamber of the Abyss — Nilo faces Xena</h2>
+        <div class="textbox">
+          <strong>Nilo (quietly):</strong><br />"Xena… I’m sorry. I wasn’t
+          there. And when I could’ve listened… I didn’t."
+        </div>
+        <div class="textbox">
+          <strong>Xena:</strong><br />"I waited for someone to hear me. But it
+          hurt too much to keep calling."
+        </div>
+        <p class="narration">
+          The ocean trembles. A choice hangs heavy in the water...
+        </p>
+
+        <!-- Choice Buttons -->
+        <div class="choices">
+          <button onclick="showEnding('good')">✅ Let go</button>
+          <button onclick="showEnding('bad')">❌ Hold on</button>
+        </div>
+
+        <!-- Good Ending -->
+        <div id="good-ending" class="ending good-ending">
+          <h2>💫 Ending Cutscene — The Surface Shines</h2>
+          <div class="video-container">
+            <video controls>
+              <source src="good-ending.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <p class="narration">
+            Nilo places his hand over his heart. The tendrils dissolve. Xena
+            smiles faintly, fading into soft light.
+          </p>
+          <p class="narration">
+            The spirits of the villagers rise like water droplets. Nilo sets a
+            glowing shell lantern into the current.
+          </p>
+          <div class="textbox">
+            <strong>Nilo (softly):</strong><br />"Goodbye, Xena. I’ll carry your
+            memory to the surface."
+          </div>
+          <p class="narration">
+            The lantern floats upward. Sunlight pierces the ocean above.
+          </p>
+          <h3 style="text-align: center">💫 Ending: The Surface Shines</h3>
+          <p style="text-align: center; font-style: italic">
+            “You chose to accept and remember.”
+          </p>
+        </div>
+
+        <!-- Bad Ending -->
+        <div id="bad-ending" class="ending bad-ending">
+          <h2>🕳 Ending Cutscene — Drown With Me</h2>
+          <div class="video-container">
+            <video controls>
+              <source src="bad-ending.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <p class="narration">
+            Shadow versions of the villagers flicker around Nilo, whispering his
+            failures.
+          </p>
+          <div class="textbox">
+            <strong>Xena (distorted):</strong><br />"You’re not saving me…
+            You’re burying yourself."
+          </div>
+          <p class="narration">
+            Nilo screams, rushing forward. The shadows consume the screen.
+            Silence follows.
+          </p>
+          <p class="narration">
+            The ocean floor is empty. No light. Just endless black.
+          </p>
+          <h3 style="text-align: center">🕳 Ending: Drown With Me</h3>
+          <p style="text-align: center; font-style: italic">
+            “You refused to let go.”
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Footer ===== -->
+    <footer>© Corlotl Studios</footer>
+
+    <!-- ===== Script ===== -->
+    <script>
+      function showEnding(choice) {
+        const good = document.getElementById("good-ending");
+        const bad = document.getElementById("bad-ending");
+
+        good.style.display = "none";
+        bad.style.display = "none";
+
+        const target = choice === "good" ? good : bad;
+        target.style.display = "block";
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>
